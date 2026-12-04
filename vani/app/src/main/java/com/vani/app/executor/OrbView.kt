@@ -32,6 +32,8 @@ class OrbView(ctx: Context) : View(ctx) {
             }
     /** 0 idle, 1 listening, 2 speaking, 3 working. */
     @Volatile var mode = 0
+        /** Multiplies line widths; the overlay animation sets it to 1/scale so lines keep their thickness while the view is scaled. */
+        @Volatile var strokeMul = 1f
     @Volatile private var level = 0f
     fun push(l: Float) { if (l > level) level = l }
 
@@ -89,15 +91,15 @@ class OrbView(ctx: Context) : View(ctx) {
         val s = size / 100f
         val active = mode != 0
         val px = resources.displayMetrics.density
-        val w = max(if (active) 0.7f else 0.5f, 0.8f * px / s)
+        val w = max(if (active) 0.7f else 0.5f, 0.8f * px / s) * strokeMul
         c.save()
         c.translate((width - size) / 2f, (height - size) / 2f)
         c.scale(s, s)
 
         
-                glow.alpha = if (active) (140 + 115 * min(1f, level)).toInt() else 140
-                c.drawCircle(50f, 50f, 49f, glow)
-        halo.strokeWidth = 3f; c.drawCircle(50f, 50f, 48.5f, halo)
+                
+                
+        
         line.color = accent
         
         line.alpha = 255; line.strokeWidth = w
