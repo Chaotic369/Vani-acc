@@ -563,6 +563,11 @@ body::after{background:radial-gradient(circle closest-side,color-mix(in srgb,var
 #orb.live{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--ac) 60%,transparent))!important}
 #orb:active .geo,#orb.live .geo{filter:drop-shadow(0 0 5px var(--ac))!important}
 html.tint #bgfx,html.tint #edgefx,html.tint::before{filter:hue-rotate(var(--hue))!important}
+#acts{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+#acts>*{flex:none}
+#acts>.body{overflow:visible;flex:none}
+#acts .acx{display:flex;flex-direction:column;gap:12px;padding:8px 16px 28px}
+#acts .acx .hist{background:var(--sf)}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
@@ -578,8 +583,7 @@ html.tint #bgfx,html.tint #edgefx,html.tint::before{filter:hue-rotate(var(--hue)
     <button class="btn" id="livebtn" data-a="live" style="width:100%"><i data-ic="wave"></i> Start Live mode</button>
         <div class="mut" id="trig" style="display:none"></div>
     <div id="dyn" style="display:flex;flex-direction:column;gap:12px"></div>
-    <h3>Recent</h3><div id="hist" class="card hist mut">No runs yet.</div>
-        <div class="row"><h3>Learned skills</h3></div><div id="lskills" class="card hist mut">Nothing learned yet. Finish a task in Live mode and Vani saves it.</div>
+    
         <div class="row"><h3>Live sessions</h3><span class="sp"></span><button class="chip" data-a="clearLive">Clear</button></div><div id="lsess" class="card hist mut">No live sessions yet.</div>
    </div>
   </section>
@@ -588,6 +592,10 @@ html.tint #bgfx,html.tint #edgefx,html.tint::before{filter:hue-rotate(var(--hue)
    <input id="aq" type="search" placeholder="Search app, package or action" data-in="aq">
    <div class="body" id="apps" style="padding-top:10px"></div>
    <div style="padding:8px 16px"><button class="btn" style="width:100%" data-a="pick"><i data-ic="plus"></i> Add app</button></div>
+      <div class="acx">
+       <h3>Recent</h3><div id="hist" class="card hist mut">No runs yet.</div>
+       <h3>Learned skills</h3><div id="lskills" class="card hist mut">Nothing learned yet. Finish a task in Live mode and Vani saves it.</div>
+      </div>
   </section>
   <section class="scr" id="chat">
    <div class="bar" style="position:relative"><h1>Vani Live</h1><button id="cclr" class="chip" data-a="chatClear"><i data-ic="trash"></i> Clear</button></div>
