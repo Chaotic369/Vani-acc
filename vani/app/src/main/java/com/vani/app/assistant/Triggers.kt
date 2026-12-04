@@ -327,7 +327,6 @@ When you finish a task, say so in one short sentence. If the user says stop or g
         ready = true
         startPlayer()
         if (micWanted) startMic()
-        if (!offScreen()) VaniAccessibilityService.instance?.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_HOME)
         pendingText?.let { pendingText = null; sendTyped(it) }
     }
 
