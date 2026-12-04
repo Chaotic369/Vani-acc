@@ -568,6 +568,10 @@ html.tint #bgfx,html.tint #edgefx,html.tint::before{filter:hue-rotate(var(--hue)
 #acts>.body{overflow:visible;flex:none}
 #acts .acx{display:flex;flex-direction:column;gap:12px;padding:8px 16px 28px}
 #acts .acx .hist{background:var(--sf)}
+.lcap{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:0 18px;margin-top:-4px}
+.lcap b{font-size:15px;font-weight:600;letter-spacing:.2px;color:var(--on)}
+.lcap span{font-size:12px;line-height:17px;color:var(--on2);max-width:280px}
+.lcap.on b{color:var(--ac)}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
@@ -579,6 +583,7 @@ html.tint #bgfx,html.tint #edgefx,html.tint::before{filter:hue-rotate(var(--hue)
     <div class="orbw"><button id="orb" data-a="mic" aria-label="Talk to Vani"><i data-ic="mic"></i></button></div>
     <div class="wave" id="wv" style="visibility:hidden"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="mut" id="stat" style="text-align:center">Idle</div>
+        <div id="lcap" class="lcap"><b>Live chat</b><span>Tap Start Live mode and talk to Vani. Your conversation appears in AI Chat.</span></div>
     <div class="inp" style="padding:0"><input id="hi" placeholder="Or type a command…" enterkeyhint="go"><button class="btn" data-a="go">Go</button></div>
     <button class="btn" id="livebtn" data-a="live" style="width:100%"><i data-ic="wave"></i> Start Live mode</button>
         <div class="mut" id="trig" style="display:none"></div>
@@ -1183,6 +1188,7 @@ function lsHtml(s){
 }
 function renderLive(){
   const b=$('livebtn');if(b)b.innerHTML=ic(S.live?'stop':'wave')+' '+(S.live?'End Live mode':'Start Live mode');
+    const lc=$('lcap');if(lc){lc.classList.toggle('on',!!S.live);lc.innerHTML=S.live?'<b>Live chat is on</b><span>Just speak or type. Vani listens, answers and acts. Tap the orb to mute or unmute.</span>':'<b>Live chat</b><span>Tap Start Live mode and talk to Vani. Your conversation appears in AI Chat.</span>'}
   const el=$('lsess');if(el)el.innerHTML=S.ls.length?S.ls.slice(0,6).map(lsHtml).join(''):'No live sessions yet.';
 }
 async function loadSkills(){try{const l=(await native('liveSkills'))||[];S.learned=l;renderApps();const el=$('lskills');if(el)el.innerHTML=l.length?l.map(k=>'<div style="margin-bottom:8px"><b>'+esc(k.name)+'</b> <span class="chip g" style="font-size:10px">'+k.steps+' steps</span> <span class="mut">'+(k.runs?k.ok+'/'+k.runs+' ok · '+Math.round(k.avgMs/100)/10+'s avg':'not run yet')+(k.lastError?' · last error: '+esc(k.lastError):'')+'</span> <button class="chip" data-a="skillDel" data-id="'+k.id+'">Forget</button><div class="mut">'+esc((k.phrases||[]).slice(0,3).join(' · '))+'</div></div>').join(''):'Nothing learned yet. Finish a task in Live mode and Vani saves it.'}catch(e){}}
