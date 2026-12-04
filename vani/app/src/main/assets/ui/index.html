@@ -552,6 +552,13 @@ body::after{background:radial-gradient(circle closest-side,color-mix(in srgb,var
 .swt.cust[aria-pressed=true]{background:var(--swc)}
 .swt.cust input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border-radius:50%;padding:0}
 .accx{width:112px;text-align:center;font-family:ui-monospace,Menlo,monospace;text-transform:lowercase}
+:root,:root[data-theme=light]{--red:var(--ac);--pu:var(--ac);--pu2:var(--ac2);--pr:var(--ac2)}
+#set#set *{--red:var(--ac)!important;--pu:var(--ac)!important;--pu2:var(--ac2)!important;--pr:var(--ac2)!important}
+#set#set .acci,#set#set .acci svg,#set#set .accc,#set#set .accc svg,#set#set .ddo svg,#set#set .pmh,#set#set .albl{color:var(--ac)!important;-webkit-text-fill-color:var(--ac)!important}
+.card button.row svg.i,.appic svg.i,.agrid .chip svg.i,.ddo svg,.acci,.acci svg{color:var(--ac)!important}
+#chat .inp button svg,#chat .inp button i{color:#fff!important}
+.wave i,.typing i,.bar h1::before{background:var(--ac)!important}
+.ddo[aria-selected=true],.acci{background:color-mix(in srgb,var(--ac) 16%,transparent)!important}
 #orb .geo,#orb .geo *{stroke:var(--ac)!important}
 #orb.live{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--ac) 60%,transparent))!important}
 #orb:active .geo,#orb.live .geo{filter:drop-shadow(0 0 5px var(--ac))!important}
