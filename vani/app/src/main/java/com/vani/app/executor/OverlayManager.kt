@@ -176,7 +176,13 @@ class OverlayManager(private val ctx: Context) {
         }
         val root = LinearLayout(c).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; alpha = 0f
-                        setPadding(pad, pad, pad, pad); background = GradientDrawable().apply { shape = GradientDrawable.RECTANGLE; setColor(Color.parseColor("#B3000000")) }
+                        setPadding(pad, pad, pad, pad)
+                                    background = GradientDrawable().apply {
+                                        shape = GradientDrawable.RECTANGLE
+                                        cornerRadius = dp(style.radius).toFloat()
+                                        setColor(Color.BLACK)
+                                        setAlpha(style.opacity.coerceIn(0, 100) * 255 / 100)
+                                    }
             addView(orb, LinearLayout.LayoutParams(big, big))
             addView(cap, LinearLayout.LayoutParams(capW, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(4) })
         }
@@ -230,6 +236,7 @@ class OverlayManager(private val ctx: Context) {
                         val dx = (endX + small / 2f) - (startX + pad + big / 2f)
                         val dy = (endY + small / 2f) - (startY + pad + big / 2f)
                         val bg = root.background
+                                    val bgA = style.opacity.coerceIn(0, 100) * 255 / 100
                         orb.setLayerType(View.LAYER_TYPE_HARDWARE, null)
                         val va = android.animation.ValueAnimator.ofFloat(0f, 1f).apply {
                             duration = if (calm) 0 else 650; interpolator = android.view.animation.PathInterpolator(0.2f, 0f, 0f, 1f)
@@ -238,7 +245,7 @@ class OverlayManager(private val ctx: Context) {
                                 val s = 1f + (endScale - 1f) * f
                                 orb.scaleX = s; orb.scaleY = s
                                 orb.translationX = dx * f; orb.translationY = dy * f
-                                bg?.alpha = ((1f - f) * 255).toInt()
+                                bg?.alpha = ((1f - f) * bgA).toInt()
                             }
                             addListener(object : android.animation.AnimatorListenerAdapter() {
                                 override fun onAnimationEnd(an: android.animation.Animator) {
@@ -272,7 +279,7 @@ class OverlayManager(private val ctx: Context) {
                                                             p.flags = p.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE.inv()
                                                             p.x = endX - pad; p.y = endY - pad
                                                             runCatching { wm()?.updateViewLayout(root, p) }
-                                                            android.animation.ValueAnimator.ofInt(0, 255).apply {
+                                                            android.animation.ValueAnimator.ofInt(0, bgA).apply {
                                                                 duration = if (calm) 0 else 220
                                                                 addUpdateListener { v -> bg?.alpha = v.animatedValue as Int }
                                                                 start()
