@@ -105,7 +105,8 @@ class OrbView(ctx: Context) : View(ctx) {
         line.alpha = 255; line.strokeWidth = w
         
         
-        for (i in wavyB.indices) { c.save(); c.rotate(-spin * 6f, 50f, 50f); c.drawPath(wavyB[i], line); c.restore() }
+        for (i in wavyA.indices) { c.save(); c.rotate(spin * 3f, 50f, 50f); c.drawPath(wavyA[i], line); c.restore() }
+                for (i in wavyB.indices) { c.save(); c.rotate(-spin * 6f, 50f, 50f); c.drawPath(wavyB[i], line); c.restore() }
         c.save(); c.rotate(spin * 2f, 50f, 50f); c.drawPath(spokes, line); c.restore()
 
         // centre disc
@@ -124,7 +125,7 @@ class OrbView(ctx: Context) : View(ctx) {
             bar.color = accent
             line.strokeWidth = 1.2f; rect.set(47.5f, 41.67f, 52.5f, 51.67f); c.drawRoundRect(rect, 2.5f, 2.5f, line)
             line.strokeWidth = 1.2f
-                        rect.set(44.17f, 44.17f, 55.83f, 55.83f); c.drawArc(rect, 0f, 180f, false, line); c.drawLine(55.83f, 48.33f, 55.83f, 50f, line); c.drawLine(44.17f, 48.33f, 44.17f, 50f, line)
+                        line.strokeWidth = 2.2f; rect.set(44.17f, 44.17f, 55.83f, 55.83f); c.drawArc(rect, 0f, 180f, false, line); c.drawLine(55.83f, 48.33f, 55.83f, 50f, line); c.drawLine(44.17f, 48.33f, 44.17f, 50f, line)
             c.drawLine(50f, 55.83f, 50f, 58.33f, line)
         }
         c.restore()
