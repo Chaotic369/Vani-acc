@@ -83,6 +83,8 @@ data class Prefs(
     val autoSaveTasks: Boolean = true,
     /** Accent colour for the UI, orb and overlay (#RRGGBB). */
     val accent: String = "#E879F9",
+        /** Width of the Live-mode overlay caption in dp. */
+        val overlayWidth: Int = 180,
 )
 
 class SettingsRepo(private val ctx: Context) {
@@ -96,14 +98,14 @@ class SettingsRepo(private val ctx: Context) {
                 val ext = booleanPreferencesKey("ext_triggers")
         val wakeEngine = stringPreferencesKey("wake_engine"); val owwThr = floatPreferencesKey("oww_threshold"); val searchModel = stringPreferencesKey("search_model")
         val oOpacity = intPreferencesKey("ov_opacity"); val oBg = stringPreferencesKey("ov_bg"); val oText = floatPreferencesKey("ov_text")
-        val oRadius = intPreferencesKey("ov_radius"); val oOrb = intPreferencesKey("ov_orb"); val oOutline = booleanPreferencesKey("ov_outline"); val voiceOut = stringPreferencesKey("voice_output"); val autoSave = booleanPreferencesKey("auto_save_tasks"); val accent = stringPreferencesKey("accent")
+        val oRadius = intPreferencesKey("ov_radius"); val oOrb = intPreferencesKey("ov_orb"); val oOutline = booleanPreferencesKey("ov_outline"); val voiceOut = stringPreferencesKey("voice_output"); val autoSave = booleanPreferencesKey("auto_save_tasks"); val accent = stringPreferencesKey("accent"); val oWidth = intPreferencesKey("ov_width")
     }
     val prefs: Flow<Prefs> = ctx.store.data.map { p ->
         Prefs(p[K.silence] ?: 1.5f, p[K.model] ?: DEFAULT_CHAT_MODEL, p[K.wake] ?: false, p[K.sens] ?: 0.6f,
             p[K.volDD] ?: true, p[K.volUD] ?: false, p[K.float] ?: false, p[K.confirm] ?: true,
             p[K.gKey] != null, p[K.pKey] != null, p[K.wakeModel] ?: "", p[K.ext] ?: true, p[K.liveModel] ?: DEFAULT_LIVE_MODEL,
             p[K.wakeEngine] ?: "porcupine", p[K.owwThr] ?: 0.5f, p[K.searchModel] ?: DEFAULT_SEARCH_MODEL,
-            p[K.oOpacity] ?: 80, p[K.oBg] ?: "#000000", p[K.oText] ?: 14.5f, p[K.oRadius] ?: 24, p[K.oOrb] ?: 66, p[K.oOutline] ?: false, p[K.voiceOut] ?: "speaker", p[K.autoSave] ?: true, p[K.accent] ?: "#E879F9")
+            p[K.oOpacity] ?: 80, p[K.oBg] ?: "#000000", p[K.oText] ?: 14.5f, p[K.oRadius] ?: 24, p[K.oOrb] ?: 66, p[K.oOutline] ?: false, p[K.voiceOut] ?: "speaker", p[K.autoSave] ?: true, p[K.accent] ?: "#E879F9", p[K.oWidth] ?: 180)
     }
     suspend fun edit(f: (MutablePreferences) -> Unit) { ctx.store.edit { f(it) } }
     suspend fun setSilence(v: Float) = edit { it[K.silence] = v.coerceIn(0.5f, 10f) }
