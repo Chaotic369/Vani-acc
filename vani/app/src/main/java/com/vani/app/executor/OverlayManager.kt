@@ -49,7 +49,6 @@ private class VignetteDrawable(private val pad: Float) : android.graphics.drawab
             }
             private var a255 = 255
             override fun setAlpha(alpha: Int) { a255 = alpha; invalidateSelf() }
-        =
     override fun setColorFilter(cf: android.graphics.ColorFilter?) {}
     @Deprecated("Deprecated in Java") override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
 }
@@ -232,63 +231,40 @@ class OverlayManager(private val ctx: Context) {
         main.postDelayed({
             if (liveView !== root) return@postDelayed
             // Animate with GPU transforms inside the (unchanged) window: no relayout and no window update per frame.
-                        val endScale = small.toFloat() / big
-                        val dx = (endX + small / 2f) - (startX + pad + big / 2f)
-                        val dy = (endY + small / 2f) - (startY + pad + big / 2f)
-                        val bg = root.background
-                                    val bgA = style.opacity.coerceIn(0, 100) * 255 / 100
-                        orb.setLayerType(View.LAYER_TYPE_HARDWARE, null)
-                        val va = android.animation.ValueAnimator.ofFloat(0f, 1f).apply {
-                            duration = if (calm) 0 else 650; interpolator = android.view.animation.PathInterpolator(0.2f, 0f, 0f, 1f)
-                            addUpdateListener { a ->
-                                val f = a.animatedValue as Float
-                                val s = 1f + (endScale - 1f) * f
-                                orb.scaleX = s; orb.scaleY = s
-                                orb.translationX = dx * f; orb.translationY = dy * f
-                                bg?.alpha = ((1f - f) * bgA).toInt()
-                            }
-                            addListener(object : android.animation.AnimatorListenerAdapter() {
-                                override fun onAnimationEnd(an: android.animation.Animator) {
-                                    if (liveView !== root) return
-                                    // One-step switch to the final small layout; the transform above already put the orb exactly there.
-                                    orb.setLayerType(View.LAYER_TYPE_NONE, null)
-                                    orb.scaleX = 1f; orb.scaleY = 1f; orb.translationX = 0f; orb.translationY = 0f
-                                    orb.layoutParams = (orb.layoutParams as LinearLayout.LayoutParams).apply { width = small; height = small }
-                                    // Animate with GPU transforms inside the (unchanged) window: no relayout and no window update per frame.
-                                                val endScale = small.toFloat() / big
-                                                val dx = (endX + small / 2f) - (startX + pad + big / 2f)
-                                                val dy = (endY + small / 2f) - (startY + pad + big / 2f)
-                                                val bg = root.background
-                                                orb.setLayerType(View.LAYER_TYPE_HARDWARE, null)
-                                                val va = android.animation.ValueAnimator.ofFloat(0f, 1f).apply {
-                                                    duration = if (calm) 0 else 650; interpolator = android.view.animation.PathInterpolator(0.2f, 0f, 0f, 1f)
-                                                    addUpdateListener { a ->
-                                                        val f = a.animatedValue as Float
-                                                        val s = 1f + (endScale - 1f) * f
-                                                        orb.scaleX = s; orb.scaleY = s
-                                                        orb.translationX = dx * f; orb.translationY = dy * f
-                                                        bg?.alpha = ((1f - f) * 255).toInt()
-                                                    }
-                                                    addListener(object : android.animation.AnimatorListenerAdapter() {
-                                                        override fun onAnimationEnd(an: android.animation.Animator) {
-                                                            if (liveView !== root) return
-                                                            // One-step switch to the final small layout; the transform above already put the orb exactly there.
-                                                            orb.setLayerType(View.LAYER_TYPE_NONE, null)
-                                                            orb.scaleX = 1f; orb.scaleY = 1f; orb.translationX = 0f; orb.translationY = 0f
-                                                            orb.layoutParams = (orb.layoutParams as LinearLayout.LayoutParams).apply { width = small; height = small }
-                                                            p.flags = p.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE.inv()
-                                                            p.x = endX - pad; p.y = endY - pad
-                                                            runCatching { wm()?.updateViewLayout(root, p) }
-                                                            android.animation.ValueAnimator.ofInt(0, bgA).apply {
-                                                                duration = if (calm) 0 else 220
-                                                                addUpdateListener { v -> bg?.alpha = v.animatedValue as Int }
-                                                                start()
-                                                            }
-                                                            cap.visibility = View.VISIBLE; cap.animate().alpha(1f).setDuration(260).start()
-                                                        }
-                                                    })
-                                                }
-                                                va.start()
+            val endScale = small.toFloat() / big
+            val dx = (endX + small / 2f) - (startX + pad + big / 2f)
+            val dy = (endY + small / 2f) - (startY + pad + big / 2f)
+            val bg = root.background
+            val bgA = style.opacity.coerceIn(0, 100) * 255 / 100
+            orb.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+            val va = android.animation.ValueAnimator.ofFloat(0f, 1f).apply {
+                duration = if (calm) 0 else 650; interpolator = android.view.animation.PathInterpolator(0.2f, 0f, 0f, 1f)
+                addUpdateListener { a ->
+                    val f = a.animatedValue as Float
+                    val s = 1f + (endScale - 1f) * f
+                    orb.scaleX = s; orb.scaleY = s; orb.strokeMul = 1f / s
+                    orb.translationX = dx * f; orb.translationY = dy * f
+                    bg?.alpha = ((1f - f) * bgA).toInt()
+                }
+                addListener(object : android.animation.AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(an: android.animation.Animator) {
+                        if (liveView !== root) return
+                        orb.setLayerType(View.LAYER_TYPE_NONE, null)
+                        orb.scaleX = 1f; orb.scaleY = 1f; orb.translationX = 0f; orb.translationY = 0f; orb.strokeMul = 1f
+                        orb.layoutParams = (orb.layoutParams as LinearLayout.LayoutParams).apply { width = small; height = small }
+                        p.flags = p.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE.inv()
+                        p.x = endX - pad; p.y = endY - pad
+                        runCatching { wm()?.updateViewLayout(root, p) }
+                        android.animation.ValueAnimator.ofInt(0, bgA).apply {
+                            duration = if (calm) 0 else 220
+                            addUpdateListener { v -> bg?.alpha = v.animatedValue as Int }
+                            start()
+                        }
+                        cap.visibility = View.VISIBLE; cap.animate().alpha(1f).setDuration(260).start()
+                    }
+                })
+            }
+            va.start()
         }, if (calm) 0L else 1250L)
     }
     private fun removeDragTarget() { dragTarget?.let { t -> t.animate().cancel(); runCatching { wm()?.removeView(t) } }; dragTarget = null }
