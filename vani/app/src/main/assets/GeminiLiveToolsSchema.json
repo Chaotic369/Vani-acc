@@ -344,7 +344,7 @@
   },
   {
     "name": "web_search",
-    "description": "Searches Google and returns a short answer to read aloud to the user.",
+    "description": "Opens a web search for the query in the user's default browser. No answer is returned; use look_screen or the screen list to read the results.",
     "parameters": {
       "type": "OBJECT",
       "properties": {
