@@ -255,6 +255,12 @@ class OverlayManager(private val ctx: Context) {
     }
     /** 0 connecting / idle, 1 listening, 2 speaking, 3 working. */
     fun setLiveMode(m: Int) { liveOrb?.mode = m }
+        /** Recolour a running Live overlay when the accent changes in Settings. */
+        fun refreshAccent(hex: String) = main.post {
+            val c = runCatching { Color.parseColor(hex) }.getOrNull() ?: return@post
+            accentLight = androidx.core.graphics.ColorUtils.blendARGB(c, Color.WHITE, 0.25f)
+            liveOrb?.accent = c
+        }
     /** Audio level 0..1 from the microphone or Vani's voice, any thread. */
     fun pushLiveLevel(l: Float) { liveOrb?.push(l) }
     private fun removeLiveNow() { removeDragTarget(); liveView?.let { v -> v.animate().cancel(); runCatching { wm()?.removeView(v) } }; liveView = null; liveText = null; liveOrb = null; liveCap = null }

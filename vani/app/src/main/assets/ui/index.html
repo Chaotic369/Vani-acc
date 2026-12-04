@@ -517,6 +517,33 @@ html.tint #bgfx,html.tint::before,html.tint body::before,html.tint body::after{f
 .accpick{width:38px;height:38px;border:0;padding:0;border-radius:50%;background:none;overflow:hidden;flex:none;cursor:pointer}
 .accpick::-webkit-color-swatch-wrapper{padding:0}
 .accpick::-webkit-color-swatch{border:0;border-radius:50%}
+</style><style>
+/* accent picker + accent-driven glow (separate block so it applies even if the block above is cut short) */
+:root{--g1:color-mix(in srgb,var(--ac) 65%,#000)}
+body::before{background:radial-gradient(circle closest-side,color-mix(in srgb,var(--g1) 95%,transparent) 0%,color-mix(in srgb,var(--g1) 80%,transparent) 12%,color-mix(in srgb,var(--g1) 60%,transparent) 25%,color-mix(in srgb,var(--g1) 38%,transparent) 40%,color-mix(in srgb,var(--g1) 20%,transparent) 55%,color-mix(in srgb,var(--g1) 8%,transparent) 72%,color-mix(in srgb,var(--g1) 2%,transparent) 88%,transparent 100%)!important}
+body::after{background:radial-gradient(circle closest-side,color-mix(in srgb,var(--ac) 95%,transparent) 0%,color-mix(in srgb,var(--ac) 78%,transparent) 12%,color-mix(in srgb,var(--ac) 58%,transparent) 25%,color-mix(in srgb,var(--ac) 36%,transparent) 40%,color-mix(in srgb,var(--ac) 18%,transparent) 55%,color-mix(in srgb,var(--ac) 7%,transparent) 72%,color-mix(in srgb,var(--ac) 2%,transparent) 88%,transparent 100%)!important}
+#ovo circle{stroke:color-mix(in srgb,var(--ac) 40%,transparent)!important}
+.accpv{display:flex;align-items:center;gap:16px;padding:16px;border-radius:18px;background:radial-gradient(circle at 18% 50%,color-mix(in srgb,var(--ac) 24%,transparent),transparent 70%),rgba(127,127,127,.1)}
+.accpo{width:72px;height:72px;flex:none}
+.accpo *{stroke:var(--ac)}
+.accpm{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.accpt{display:block;width:46px;height:27px;border-radius:14px;background:var(--ac2);position:relative}
+.accpt::after{content:"";position:absolute;top:3px;left:22px;width:21px;height:21px;border-radius:50%;background:#fff}
+.accps{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ac) 0 62%,rgba(127,127,127,.3) 62%)}
+.accpb{align-self:flex-start;padding:6px 14px;border-radius:999px;background:var(--ac2);font-size:12px;font-weight:600}
+#set#set .accpb{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.accg{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 0;justify-items:center;padding:6px 0}
+.swt{width:40px;height:40px;border-radius:50%;border:0;padding:0;flex:none;position:relative;display:grid;place-items:center;cursor:pointer;transition:transform .12s ease,box-shadow .15s ease}
+.swt:active{transform:scale(.9)}
+.swt svg{display:none;width:20px;height:20px;stroke-width:3;pointer-events:none}
+.swt[aria-pressed=true] svg{display:block}
+.swt[aria-pressed=true]{box-shadow:0 0 0 3px var(--sf),0 0 0 5px var(--swc,#fff)!important}
+#set#set .swt,#set#set .swt svg{color:var(--fg,#fff)!important;-webkit-text-fill-color:var(--fg,#fff)!important}
+#set#set .swt svg{stroke:var(--fg,#fff)!important}
+.swt.cust{background:conic-gradient(#f87171,#fbbf24,#4ade80,#22d3ee,#5b8cff,#e879f9,#f87171)}
+.swt.cust[aria-pressed=true]{background:var(--swc)}
+.swt.cust input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border-radius:50%;padding:0}
+.accx{width:112px;text-align:center;font-family:ui-monospace,Menlo,monospace;text-transform:lowercase}
 </style></head><body>
 <div id="ph">
  <div id="banner">Browser preview · sample data. The real app talks to your phone.</div>
@@ -1094,7 +1121,7 @@ const INP={
   psq(t){renderPick(t.value)},
   gkey(t){S.keyDraft=t.value},pkey(t){S.picoDraft=t.value},
   accc(t){S.prefs.accent=t.value;applyAccent(t.value)},
-    acchex(t){let v=t.value.trim();if(v&&v[0
+    acchex(t){let v=t.value.trim();if(v&&v[0]!=='#')v='#'+v;if(/^#[0-9a-f]{6}$/i.test(v)){S.prefs.accent=v.toLowerCase();applyAccent(v)}},
   ovop(t){S.prefs.overlayOpacity=+t.value;$('ovopv').textContent=t.value+'%';ovPrev()},ovts(t){S.prefs.overlayText=+t.value;$('ovtsv').textContent=t.value+' sp';ovPrev()},ovcr(t){S.prefs.overlayRadius=+t.value;$('ovcrv').textContent=t.value+' dp';ovPrev()},ovsz(t){S.prefs.overlayOrb=+t.value;$('ovszv').textContent=t.value+' dp';ovPrev()},
   sil(t){$('silv').textContent=Number(t.value).toFixed(1)+' s'},sens(t){$('sensv').textContent=Number(t.value).toFixed(2)},owwthr(t){$('owwv').textContent=Number(t.value).toFixed(2)},
   ctq(t){clearTimeout(ctT);const box=t.closest('.abody'),res=box.querySelector('.ctres'),al=box.querySelector('[data-in=cta]');
@@ -1108,7 +1135,9 @@ document.addEventListener('input',e=>{const f=INP[e.target.dataset.in];if(f)f(e.
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.in==='sil')native('setPref',{key:'silenceSec',value:Math.round(t.value*10)/10}).then(p=>S.prefs=p).catch(fail);if(t.dataset.in==='sens')native('setPref',{key:'wakeSensitivity',value:+t.value}).then(p=>S.prefs=p).catch(fail);if(t.dataset.in==='owwthr')native('setPref',{key:'owwThreshold',value:+t.value}).then(p=>S.prefs=p).catch(fail)});
 document.addEventListener('change',e=>{const k={ovop:'overlayOpacity',ovts:'overlayText',ovcr:'overlayRadius',ovsz:'overlayOrb'}[e.target.dataset.in];if(k)sp(k,+e.target.value)});
 $('hi').addEventListener('keydown',e=>{if(e.key==='Enter')ACT.go()});
-document.addEventListener('change',e=>{if(e.target.dataset.in==='accc')sp('accent',e.target.value).then(renderSettings)});
+document.addEventListener('change',e=>{const d=e.target.dataset.in;if(d!=='accc'&&d!=='acchex')return;let v=e.target.value.trim();if(v&&v[0]!=='#')v='#'+v;
+  if(/^#[0-9a-f]{6}$/i.test(v)){v=v.toLowerCase();S.prefs.accent=v;applyAccent(v);sp('accent',v)}
+  else if(d==='acchex')e.target.value=(S.prefs.accent||'#e879f9').toLowerCase()});
 $('ci').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
 
 /* ---------- LIVE MODE ---------- */

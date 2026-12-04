@@ -264,7 +264,7 @@ class WebBridge(private val a: MainActivity) {
             "overlayOutline" -> s.setOverlayOutline(v.boolean)
             "voiceOutput" -> s.setVoiceOutput(v.content)
             "autoSaveTasks" -> s.setAutoSaveTasks(v.boolean)
-            "accent" -> s.setAccent(v.content)
+            "accent" -> { s.setAccent(v.content); app.overlay.refreshAccent(s.prefs.first().accent) }
             "wakeEnabled" -> { s.setWake(v.boolean); if (v.boolean) WakeControl.start(a, s.prefs.first().wakeEngine) else WakeControl.stop(a) }
             "wakeEngine" -> { s.setWakeEngine(v.content); val p = s.prefs.first(); if (p.wakeEnabled) WakeControl.start(a, p.wakeEngine) }
             "owwThreshold" -> s.setOwwThreshold(v.float)

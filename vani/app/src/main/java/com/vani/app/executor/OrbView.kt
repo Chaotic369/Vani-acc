@@ -23,7 +23,13 @@ import kotlin.math.sin
  * Geometry is the same as the SVG in assets/ui/index.html (100 x 100 space).
  */
 class OrbView(ctx: Context) : View(ctx) {
-    var accent = 0xFFF0ABFC.toInt()
+    var accent = 0xFFE879F9.toInt()
+            set(v) {
+                field = v
+                halo.color = androidx.core.graphics.ColorUtils.setAlphaComponent(v, 0x66)
+                glow.shader = RadialGradient(50f, 50f, 49f, intArrayOf(0x00000000, 0x00000000, androidx.core.graphics.ColorUtils.setAlphaComponent(v, 0x55)), floatArrayOf(0f, 0.6f, 1f), Shader.TileMode.CLAMP)
+                invalidate()
+            }
     /** 0 idle, 1 listening, 2 speaking, 3 working. */
     @Volatile var mode = 0
     @Volatile private var level = 0f
